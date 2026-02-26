@@ -1,0 +1,10 @@
+# Open a terminal from within the current directory and then execute the following commands
+
+# Activate virtual python environment allowing to run 3D skeleton extraction, pybullet and jupyter notebook
+SETUP HRI
+
+# Necessary so as to be able to find python modules related to the skeleton extraction
+export PYTHONPATH=/opt/campux/lightweight-human-pose-estimation-3d-demo.pytorch/:
+
+# Open jupyter notebook 
+jupyter notebook Remote-arm-control.ipynb

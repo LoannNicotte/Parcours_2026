@@ -1,0 +1,15 @@
+<launch>
+  <node pkg="tp2_ros_package" type="teleoperation_node.py" name="teleop_node" output="screen">
+    <param name="key_fwd" value="t" />
+    <param name="key_bwd" value="b" />
+    <param name="key_left" value="f" />
+    <param name="key_right" value="h" />
+    <param name="key_fwd_l" value="r" />
+    <param name="key_fwd_r" value="y" />
+    <param name="key_bwd_l" value="v" />
+    <param name="key_bwd_r" value="n" />
+    <param name="key_inc" value="a" />
+    <param name="key_dec" value="q" />
+    <param name="key_stop" value="g" />
+  </node>
+</launch>

@@ -1,0 +1,13 @@
+(executable
+ (name Exercice1)
+ (flags
+  (:standard -w -37-32)))
+
+(executable
+ (name Exercice2))
+
+(executable
+ (name Exercice3))
+
+(executable
+ (name Exercice4))
