@@ -53,10 +53,10 @@ int main(int argc, char **argv) {
   signal(SIGPIPE, SIG_IGN);
   
   /* pour une terminaison propre sur QUIT TERM INT SEGV... */
-  signal(?????,  hdlr_fin);
-  signal(?????, hdlr_fin);
-  signal(?????, hdlr_fin);
-  signal(?????, hdlr_fin);
+  signal(SIGQUIT,  hdlr_fin);  /* Gestion du signal QUIT (Ctrl+\) */
+  signal(SIGTERM, hdlr_fin);   /* Gestion du signal TERM (kill par défaut) */
+  signal(SIGINT, hdlr_fin);    /* Gestion du signal INT (Ctrl+C) */
+  signal(SIGSEGV, hdlr_fin);   /* Gestion du signal SEGV (erreur mémoire) */
 
   max_clients = atoi(argv[2]);
   clients = (int *) malloc( max_clients * sizeof(int) );
@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
 
 
   /* creation de la socket serveur */
-  if ((server = ????????????????) < 0) {
+  if ((server = socket(AF_UNIX, SOCK_SEQPACKET, 0)) < 0) {  /* Création socket UNIX en mode SEQPACKET */
     perror("socket()");
     exit(EXIT_FAILURE);
   }
@@ -73,16 +73,16 @@ int main(int argc, char **argv) {
   /* preparation de la structure d'adresse de la socket serveur sur 
      laquelle on attend les connexions */
   memset(&a, 0, sizeof(a));
-  a.sun_family = ?????????;
-  sockname = strncpy(???????????????????????/);
+  a.sun_family = AF_UNIX;  /* Famille d'adresses UNIX (socket locale) */
+  sockname = strncpy(a.sun_path, argv[1], 108 /*UNIX_PATH_MAX*/);  /* Copie du chemin de la socket */
 
-  if (bind(???????????????????????) < 0) {
+  if (bind(server, (struct sockaddr *)&a, sizeof(a)) < 0) {  /* Liaison socket au chemin spécifié */
     perror("bind()");
     close(server);
     exit(EXIT_FAILURE);
   }
-  if ( listen(?????????????????) < 0 ) {
-    perror("socket()"); 
+  if ( listen(server, max_clients) < 0 ) {  /* Mise en écoute avec file d'attente de taille max_clients */
+    perror("listen()"); 
     close(server);
     exit(EXIT_FAILURE);
   }
@@ -109,7 +109,7 @@ int main(int argc, char **argv) {
     }
 
     /* Se bloque en attente de quelque chose d'interessant sur une socket */
-    r = select(????????????????????????);
+    r = select(nfds + 1, &rd_set, NULL, NULL, NULL);  /* Surveillance des descripteurs (nfds+1, lecture seule, pas de timeout) */
 
     if (r == -1 && errno == EINTR)
       continue;
@@ -119,7 +119,7 @@ int main(int argc, char **argv) {
     }
 
     if (FD_ISSET(server, &rd_set)) {	/* on a une nouvelle connection */
-      r = accept(???????????????????????);
+      r = accept(server, NULL, NULL);  /* Acceptation d'une nouvelle connexion client */
       if (r < 0) {
 	perror("accept()");
       } else {
@@ -143,35 +143,39 @@ int main(int argc, char **argv) {
       if ( (clients[i] > 0) && FD_ISSET(clients[i], &rd_set)) {
         /* Hypothese : on lit le paquet d'un seul coup !
            Prevoir une buffer assez grand */
-        rd_sz = recv(?????????????????????);
+        rd_sz = recv(clients[i], buffer, BUF_SIZE - 1, 0);  /* Réception des données du client i */
 	if (rd_sz < 0) {
 	  perror("recv()");
 	  fprintf(stderr, "...probleme avec le client %d\n",i);
-          shutdown(????????????);
-          clients[i] = ???????????;
+          shutdown(clients[i], SHUT_RDWR);  /* Arrêt bidirectionnel de la communication */
+          close(clients[i]);  /* Fermeture du descripteur */
+          clients[i] = -1;  /* Marquage de l'emplacement comme libre */
         } else if (rd_sz == 0) {
           printf("Le client %d et partit.\n", i);
-          close(??????????);
-          clients[i] = ??????????;
+          close(clients[i]);  /* Fermeture de la connexion */
+          clients[i] = -1;  /* Marquage comme libre */
         } else if (rd_sz > 0) {
-          printf("Reception de %d octets du client %d : [\n", rd_sz, i);
+          printf("Reception de %d octets du client %d : [\n", (int)rd_sz, i);
 	  /* On ecrit sur la sortie standard */
-          write(??????????????????);
+          write(STDOUT_FILENO, buffer, rd_sz);  /* Affichage du message reçu sur la sortie standard */
           printf("]\n");
           /* Envoie le paquet (en un seul coup) a tous les autres clients */
           for (j=0; j<max_clients; j++) {
             if ( (clients[j] > 0) && (i != j) ) {
-              wr_sz = send(??????????????????);
+              wr_sz = send(clients[j], buffer, rd_sz, 0);  /* Envoi du message au client j */
               if ( wr_sz < 0 ) {
                 /* cloture du client j */
                 perror("send()");
                 fprintf(stderr, "...probleme avec le client %d\n",j);
-               ????????????????????????
+                shutdown(clients[j], SHUT_RDWR);  /* Arrêt de la communication */
+                close(clients[j]);  /* Fermeture */
+                clients[j] = -1;  /* Libération de l'emplacement */
               } else if (wr_sz == 0 ) {
                 printf("Le client %d et partit.\n", j);
-                ?????????????????
+                close(clients[j]);  /* Fermeture de la connexion */
+                clients[j] = -1;  /* Libération de l'emplacement */
               } else 
-                printf("Envoie de %d octets au client %d.\n", wr_sz, j);
+                printf("Envoie de %d octets au client %d.\n", (int)wr_sz, j);
             }
           }
         }

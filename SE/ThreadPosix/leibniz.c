@@ -92,7 +92,7 @@ int main() {
     return 0;
 }
 
-/* Resultats obtenus sur mon PC portable:
+/* Resultats obtenus sur mon PC:
 
 === Version simple ===
 estimate pi = 3.14159264358979407840
@@ -126,7 +126,4 @@ a son propre "moteur" pour calculer. Au-delà, les threads doivent se partager
 les mêmes cœurs et s'attendre les uns les autres. Créer plus de threads 
 que de cœurs réels n'apporte donc plus de puissance, mais rajoute de la
 gestion inutile pour l'ordinateur.
-
-
-Résultats obtenus sur mon PC de bureau:
 */
