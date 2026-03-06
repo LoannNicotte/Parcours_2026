@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\DAN\\Cours\\DotNet\\BON_ALCARAC\\IMTA_2026\\Pour_TP\\Appli_NB_Premier\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{866BF216-54A3-04B9-D1F9-FB6BABE12F36}|Appli_Premier\\Appli_Premier.csproj|c:\\dan\\cours\\dotnet\\bon_alcarac\\imta_2026\\pour_tp\\appli_nb_premier\\appli_premier\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{866BF216-54A3-04B9-D1F9-FB6BABE12F36}|Appli_Premier\\Appli_Premier.csproj|solutionrelative:appli_premier\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\DAN\\Cours\\DotNet\\BON_ALCARAC\\IMTA_2026\\Pour_TP\\Appli_NB_Premier\\Appli_Premier\\Program.cs",
+              "RelativeDocumentMoniker": "Appli_Premier\\Program.cs",
+              "ToolTip": "C:\\DAN\\Cours\\DotNet\\BON_ALCARAC\\IMTA_2026\\Pour_TP\\Appli_NB_Premier\\Appli_Premier\\Program.cs",
+              "RelativeToolTip": "Appli_Premier\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-03T14:27:38.305Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

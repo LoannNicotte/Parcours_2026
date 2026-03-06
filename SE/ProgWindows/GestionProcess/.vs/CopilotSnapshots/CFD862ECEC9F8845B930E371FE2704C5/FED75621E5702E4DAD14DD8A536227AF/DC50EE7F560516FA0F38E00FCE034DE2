@@ -1,0 +1,57 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Timers;
+
+namespace GestionProcess
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        private List<DateTime> clicTimes = new List<DateTime>();
+        private System.Timers.Timer refreshTimer;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            // Timer pour rafraîchir l'affichage du CPS toutes les 100ms
+            refreshTimer = new System.Timers.Timer();
+            refreshTimer.Interval = 100; // Rafraîchit 10 fois par seconde
+            refreshTimer.Elapsed += RefreshCPS;
+            refreshTimer.Start();
+        }
+
+        private void button1_Click(object sender, RoutedEventArgs e) 
+        {
+            // Enregistre l'heure du clic
+            clicTimes.Add(DateTime.Now);
+        }
+
+        private void RefreshCPS(object? sender, ElapsedEventArgs e)
+        {
+            DateTime maintenant = DateTime.Now;
+
+            // Supprime les clics de plus d'une seconde
+            clicTimes.RemoveAll(temps => (maintenant - temps).TotalSeconds > 1);
+
+            // Compte le nombre de clics dans la dernière seconde
+            int cpsActuel = clicTimes.Count;
+
+            // Met à jour l'interface
+            Dispatcher.Invoke(() =>
+            {
+                cps.Text = $"CPS: {cpsActuel}";
+            });
+        }
+    }
+}

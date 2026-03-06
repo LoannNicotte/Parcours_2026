@@ -1,0 +1,60 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Timers;
+
+namespace GestionProcess
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        public int i = 0;
+        private System.Timers.Timer monTimer;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            // Configuration du Timer
+            monTimer = new System.Timers.Timer();
+            monTimer.Interval = 1000; // 1000 millisecondes = 1 seconde
+            monTimer.Elapsed += OnTimerElapsed; // Événement déclenché à chaque intervalle
+            monTimer.Start(); // Démarre le timer automatiquement
+        }
+
+        // Méthode appelée toutes les secondes par le timer
+        private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
+        {
+            i++;
+            // Dispatcher nécessaire pour modifier l'UI depuis un thread différent
+            Dispatcher.Invoke(() =>
+            {
+                button1.Content = i;
+            });
+        }
+
+        private void button1_Click(object sender, RoutedEventArgs e) 
+        {
+            // Arrête ou redémarre le timer au clic
+            if (monTimer.Enabled)
+            {
+                monTimer.Stop();
+                button1.Content = $"{i} (Pause)";
+            }
+            else
+            {
+                monTimer.Start();
+                button1.Content = i;
+            }
+        }
+    }
+}

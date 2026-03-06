@@ -1,0 +1,14 @@
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\bin\Debug\net9.0\Appli_Premier.exe
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\bin\Debug\net9.0\Appli_Premier.deps.json
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\bin\Debug\net9.0\Appli_Premier.runtimeconfig.json
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\bin\Debug\net9.0\Appli_Premier.dll
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\bin\Debug\net9.0\Appli_Premier.pdb
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\Appli_Premier.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\Appli_Premier.AssemblyInfoInputs.cache
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\Appli_Premier.AssemblyInfo.cs
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\Appli_Premier.csproj.CoreCompileInputs.cache
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\Appli_Premier.dll
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\refint\Appli_Premier.dll
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\Appli_Premier.pdb
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\Appli_Premier.genruntimeconfig.cache
+C:\Users\danie\source\VS2026\Essai\Appli_Premier_sol\Appli_Premier\obj\Debug\net9.0\ref\Appli_Premier.dll

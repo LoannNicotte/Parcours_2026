@@ -1,0 +1,119 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Diagnostics;
+using System.IO;
+
+namespace GestionProcess
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        private Process? processBalloon;
+        private Process? processPremier;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            AjouterLog("Application démarrée. Répertoire courant : " + Environment.CurrentDirectory);
+        }
+
+        private void btnLancerBallon_Click(object sender, RoutedEventArgs e)
+        {
+            LancerProcessus("ballon.exe", ref processBalloon);
+        }
+
+        private void btnLancerPremier_Click(object sender, RoutedEventArgs e)
+        {
+            LancerProcessus("premier.exe", ref processPremier);
+        }
+
+        private void LancerProcessus(string nomFichier, ref Process? processus)
+        {
+            try
+            {
+                // Vérifie si le processus existe déjà et s'il est en cours d'exécution
+                if (processus != null && !processus.HasExited)
+                {
+                    AjouterLog($"⚠️ {nomFichier} est déjà en cours d'exécution (PID: {processus.Id})");
+                    return;
+                }
+
+                // Vérifie si le fichier existe
+                string cheminComplet = Path.Combine(Environment.CurrentDirectory, nomFichier);
+                if (!File.Exists(cheminComplet))
+                {
+                    AjouterLog($"❌ Erreur : {nomFichier} introuvable dans {Environment.CurrentDirectory}");
+                    MessageBox.Show($"Le fichier {nomFichier} est introuvable dans le répertoire courant.", 
+                                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Lance le processus
+                processus = new Process();
+                processus.StartInfo.FileName = cheminComplet;
+                processus.StartInfo.UseShellExecute = true;
+                processus.Start();
+
+                AjouterLog($"✅ {nomFichier} lancé avec succès (PID: {processus.Id})");
+            }
+            catch (Exception ex)
+            {
+                AjouterLog($"❌ Erreur lors du lancement de {nomFichier} : {ex.Message}");
+                MessageBox.Show($"Erreur lors du lancement de {nomFichier}:\n{ex.Message}", 
+                                "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnArreterTout_Click(object sender, RoutedEventArgs e)
+        {
+            ArreterProcessus(processBalloon, "ballon.exe");
+            ArreterProcessus(processPremier, "premier.exe");
+        }
+
+        private void ArreterProcessus(Process? processus, string nomFichier)
+        {
+            try
+            {
+                if (processus != null && !processus.HasExited)
+                {
+                    processus.Kill();
+                    processus.WaitForExit();
+                    AjouterLog($"🛑 {nomFichier} arrêté");
+                }
+                else
+                {
+                    AjouterLog($"ℹ️ {nomFichier} n'était pas en cours d'exécution");
+                }
+            }
+            catch (Exception ex)
+            {
+                AjouterLog($"❌ Erreur lors de l'arrêt de {nomFichier} : {ex.Message}");
+            }
+        }
+
+        private void AjouterLog(string message)
+        {
+            string timestamp = DateTime.Now.ToString("HH:mm:ss");
+            txtLog.AppendText($"[{timestamp}] {message}\n");
+            txtLog.ScrollToEnd();
+        }
+
+        protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+        {
+            // Arrête tous les processus lors de la fermeture
+            ArreterProcessus(processBalloon, "ballon.exe");
+            ArreterProcessus(processPremier, "premier.exe");
+            base.OnClosing(e);
+        }
+    }
+}

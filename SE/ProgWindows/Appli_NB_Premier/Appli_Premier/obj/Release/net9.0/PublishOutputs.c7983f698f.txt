@@ -1,0 +1,5 @@
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\publish\Appli_Premier.exe
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\publish\Appli_Premier.dll
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\publish\Appli_Premier.deps.json
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\publish\Appli_Premier.runtimeconfig.json
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\publish\Appli_Premier.pdb

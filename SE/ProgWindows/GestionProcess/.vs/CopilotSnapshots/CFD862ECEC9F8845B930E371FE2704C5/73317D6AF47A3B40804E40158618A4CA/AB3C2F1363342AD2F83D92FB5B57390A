@@ -1,0 +1,55 @@
+﻿<Window x:Class="GestionProcess.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GestionProcess"
+        mc:Ignorable="d"
+        Title="Gestion de Processus" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Gestionnaire de Processus" 
+                   FontSize="24" FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,20,0,20"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,10">
+            <Button Name="btnLancerBallon" 
+                    Content="Lancer Ballon.exe" 
+                    Width="150" Height="40" 
+                    Margin="10"
+                    Click="btnLancerBallon_Click"/>
+            <Button Name="btnLancerPremier" 
+                    Content="Lancer Premier.exe" 
+                    Width="150" Height="40" 
+                    Margin="10"
+                    Click="btnLancerPremier_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,10">
+            <Button Name="btnArreterTout" 
+                    Content="Arrêter tous les processus" 
+                    Width="200" Height="40" 
+                    Margin="10"
+                    Click="btnArreterTout_Click"/>
+        </StackPanel>
+
+        <TextBox Grid.Row="3" 
+                 Name="txtLog" 
+                 Margin="20" 
+                 IsReadOnly="True" 
+                 VerticalScrollBarVisibility="Auto"
+                 TextWrapping="Wrap"
+                 FontFamily="Consolas"/>
+    </Grid>
+</Window>

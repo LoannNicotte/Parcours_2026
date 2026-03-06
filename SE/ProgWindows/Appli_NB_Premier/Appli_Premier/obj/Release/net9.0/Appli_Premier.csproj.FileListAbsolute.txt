@@ -1,0 +1,15 @@
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\Appli_Premier.exe
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\Appli_Premier.deps.json
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\Appli_Premier.runtimeconfig.json
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\Appli_Premier.dll
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\bin\Release\net9.0\Appli_Premier.pdb
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.AssemblyInfoInputs.cache
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.AssemblyInfo.cs
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.csproj.CoreCompileInputs.cache
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.sourcelink.json
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.dll
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\refint\Appli_Premier.dll
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.pdb
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\Appli_Premier.genruntimeconfig.cache
+C:\Users\loann\Documents\ILSD\Parcours_2026\SE\ProgWindows\Appli_NB_Premier\Appli_Premier\obj\Release\net9.0\ref\Appli_Premier.dll

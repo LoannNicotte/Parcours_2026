@@ -1,0 +1,234 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Diagnostics;
+using System.IO;
+
+namespace GestionProcess
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        private const int MAX_PROCESSUS_PAR_TYPE = 5;
+        private List<Process> processusBalloon = new List<Process>();
+        private List<Process> processusPremier = new List<Process>();
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            AjouterLog("Application démarrée. Répertoire courant : " + Environment.CurrentDirectory);
+            AjouterLog($"Limite : {MAX_PROCESSUS_PAR_TYPE} processus maximum par type");
+            MettreAJourCompteurs();
+            MettreAJourAffichageProcessus();
+        }
+
+        private void MenuAfficherProcessus_Click(object sender, RoutedEventArgs e)
+        {
+            // Affiche ou masque la section des processus selon l'état de la case à cocher
+            groupBoxProcessus.Visibility = menuAfficherProcessus.IsChecked ? Visibility.Visible : Visibility.Collapsed;
+            AjouterLog($"ℹ️ Affichage des processus : {(menuAfficherProcessus.IsChecked ? "Activé" : "Désactivé")}");
+        }
+
+        private void MenuQuitter_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void btnLancerBallon_Click(object sender, RoutedEventArgs e)
+        {
+            LancerProcessus("Ballon/Appli_Ballon.exe", processusBalloon);
+        }
+
+        private void btnLancerPremier_Click(object sender, RoutedEventArgs e)
+        {
+            LancerProcessus("Premier/Appli_Premier.exe", processusPremier);
+        }
+
+        private void LancerProcessus(string nomFichier, List<Process> listeProcessus)
+        {
+            try
+            {
+                // Nettoie les processus terminés
+                NettoyerProcessusTermines(listeProcessus);
+
+                // Vérifie si la limite est atteinte
+                if (listeProcessus.Count >= MAX_PROCESSUS_PAR_TYPE)
+                {
+                    string message = $"Limite atteinte : impossible de créer plus de {MAX_PROCESSUS_PAR_TYPE} instances de {nomFichier}.\n" +
+                                    $"Actuellement {listeProcessus.Count} processus actifs.";
+                    AjouterLog($"❌ {message}");
+                    MessageBox.Show(message, "Limite de processus atteinte", 
+                                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Vérifie si le fichier existe
+                string cheminComplet = System.IO.Path.Combine(Environment.CurrentDirectory, nomFichier);
+                if (!System.IO.File.Exists(cheminComplet))
+                {
+                    AjouterLog($"❌ Erreur : {nomFichier} introuvable dans {Environment.CurrentDirectory}");
+                    MessageBox.Show($"Le fichier {nomFichier} est introuvable dans le répertoire courant.", 
+                                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Lance le processus
+                Process nouveauProcessus = new Process();
+                nouveauProcessus.StartInfo.FileName = cheminComplet;
+                nouveauProcessus.StartInfo.UseShellExecute = true;
+                nouveauProcessus.Start();
+
+                // Ajoute à la liste
+                listeProcessus.Add(nouveauProcessus);
+
+                AjouterLog($"✅ {nomFichier} lancé avec succès (PID: {nouveauProcessus.Id}) - Total actif : {listeProcessus.Count}/{MAX_PROCESSUS_PAR_TYPE}");
+                MettreAJourCompteurs();
+                MettreAJourAffichageProcessus();
+            }
+            catch (Exception ex)
+            {
+                AjouterLog($"❌ Erreur lors du lancement de {nomFichier} : {ex.Message}");
+                MessageBox.Show($"Erreur lors du lancement de {nomFichier}:\n{ex.Message}", 
+                                "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnArreterTout_Click(object sender, RoutedEventArgs e)
+        {
+            ArreterTousLesProcessus(processusBalloon, "Ballon/Appli_Ballon.exe");
+            ArreterTousLesProcessus(processusPremier, "Premier/Appli_Premier.exe");
+            MettreAJourCompteurs();
+            MettreAJourAffichageProcessus();
+        }
+
+        private void btnRafraichir_Click(object sender, RoutedEventArgs e)
+        {
+            MettreAJourCompteurs();
+            MettreAJourAffichageProcessus();
+            AjouterLog($"🔄 Rafraîchissement - Ballon: {processusBalloon.Count}/{MAX_PROCESSUS_PAR_TYPE}, Premier: {processusPremier.Count}/{MAX_PROCESSUS_PAR_TYPE}");
+        }
+
+        private void NettoyerProcessusTermines(List<Process> listeProcessus)
+        {
+            // Supprime les processus qui se sont terminés
+            listeProcessus.RemoveAll(p => p.HasExited);
+        }
+
+        private void ArreterTousLesProcessus(List<Process> listeProcessus, string nomFichier)
+        {
+            int compteur = 0;
+            try
+            {
+                foreach (Process processus in listeProcessus.ToList())
+                {
+                    try
+                    {
+                        if (!processus.HasExited)
+                        {
+                            processus.Kill();
+                            processus.WaitForExit();
+                            compteur++;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        AjouterLog($"❌ Erreur lors de l'arrêt d'un processus {nomFichier} (PID: {processus.Id}) : {ex.Message}");
+                    }
+                }
+
+                listeProcessus.Clear();
+
+                if (compteur > 0)
+                {
+                    AjouterLog($"🛑 {compteur} processus {nomFichier} arrêté(s)");
+                }
+                else
+                {
+                    AjouterLog($"ℹ️ Aucun processus {nomFichier} actif à arrêter");
+                }
+            }
+            catch (Exception ex)
+            {
+                AjouterLog($"❌ Erreur lors de l'arrêt des processus {nomFichier} : {ex.Message}");
+            }
+        }
+
+        private void MettreAJourCompteurs()
+        {
+            NettoyerProcessusTermines(processusBalloon);
+            NettoyerProcessusTermines(processusPremier);
+
+            btnLancerBallon.Content = $"Lancer Ballon/Appli_Ballon.exe ({processusBalloon.Count}/{MAX_PROCESSUS_PAR_TYPE})";
+            btnLancerPremier.Content = $"Lancer Premier/Appli_Premier.exe ({processusPremier.Count}/{MAX_PROCESSUS_PAR_TYPE})";
+
+            // Désactive les boutons si la limite est atteinte
+            btnLancerBallon.IsEnabled = processusBalloon.Count < MAX_PROCESSUS_PAR_TYPE;
+            btnLancerPremier.IsEnabled = processusPremier.Count < MAX_PROCESSUS_PAR_TYPE;
+        }
+
+        private void MettreAJourAffichageProcessus()
+        {
+            // Met à jour l'affichage pour Ballon/Appli_Ballon.exe
+            txtNombreBallon.Text = $"Nombre: {processusBalloon.Count}";
+            if (processusBalloon.Count > 0)
+            {
+                StringBuilder pidListBallon = new StringBuilder();
+                foreach (var proc in processusBalloon)
+                {
+                    if (!proc.HasExited)
+                    {
+                        pidListBallon.AppendLine($"PID: {proc.Id}");
+                    }
+                }
+                txtPIDBallon.Text = pidListBallon.ToString().TrimEnd();
+            }
+            else
+            {
+                txtPIDBallon.Text = "Aucun processus";
+            }
+
+            // Met à jour l'affichage pour Premier/Appli_Premier.exe
+            txtNombrePremier.Text = $"Nombre: {processusPremier.Count}";
+            if (processusPremier.Count > 0)
+            {
+                StringBuilder pidListPremier = new StringBuilder();
+                foreach (var proc in processusPremier)
+                {
+                    if (!proc.HasExited)
+                    {
+                        pidListPremier.AppendLine($"PID: {proc.Id}");
+                    }
+                }
+                txtPIDPremier.Text = pidListPremier.ToString().TrimEnd();
+            }
+            else
+            {
+                txtPIDPremier.Text = "Aucun processus";
+            }
+        }
+
+        private void AjouterLog(string message)
+        {
+            string timestamp = DateTime.Now.ToString("HH:mm:ss");
+            txtLog.AppendText($"[{timestamp}] {message}\n");
+            txtLog.ScrollToEnd();
+        }
+
+        protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+        {
+            // Arrête tous les processus lors de la fermeture
+            ArreterTousLesProcessus(processusBalloon, "Ballon/Appli_Ballon.exe");
+            ArreterTousLesProcessus(processusPremier, "Premier/Appli_Premier.exe");
+            base.OnClosing(e);
+        }
+    }
+}
