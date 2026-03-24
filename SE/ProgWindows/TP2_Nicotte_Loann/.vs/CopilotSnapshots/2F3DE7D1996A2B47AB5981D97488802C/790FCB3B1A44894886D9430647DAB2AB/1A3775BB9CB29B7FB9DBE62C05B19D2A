@@ -1,0 +1,43 @@
+﻿
+
+namespace Lib_Premier
+{
+    public class Premier
+    {
+        private static int compteurThread = 0;
+
+        [STAThread]
+        public static Thread LancePremier()
+        {
+            Console.BackgroundColor = ConsoleColor.Blue;
+            Console.SetWindowSize(7,20);  // la taille de la fenêtre
+
+            int idThread = compteurThread++;
+            Thread th = new Thread(() => NbPremier(idThread));
+            th.Start();
+            return th;
+        }
+
+        private static void NbPremier(int idThread)
+        {
+            try
+            {
+                for (int p = 2; p < 1000000; p++)
+                {
+                    int i = 2;
+                    while ((p % i) != 0 && i < Math.Sqrt(p))
+                    {
+                        i++;
+                    }
+                    if (i > Math.Sqrt(p))
+                        Console.WriteLine($"Thread {idThread} : {p}");
+                    Thread.Sleep(50);
+                }
+            }
+            catch (ThreadInterruptedException)
+            {
+                Console.WriteLine($"Thread {idThread} supprimé.");
+            }
+        }
+    }
+}

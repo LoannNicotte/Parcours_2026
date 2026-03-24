@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="Appli_Threads/Appli_Threads.csproj" />
+  <Project Path="Lib_Ballon/Lib_Ballon.csproj" />
+  <Project Path="Lib_Premier/Lib_Premier.csproj" />
+  <Project Path="WpfLanceBallon/WpfLanceBallon.csproj" />
+</Solution>

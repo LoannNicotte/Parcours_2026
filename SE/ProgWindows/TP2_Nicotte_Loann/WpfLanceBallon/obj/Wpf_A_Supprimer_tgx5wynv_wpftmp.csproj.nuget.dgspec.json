@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\WpfLanceBallon\\Wpf_A_Supprimer.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Ballon\\Lib_Ballon.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Ballon\\Lib_Ballon.csproj",
+        "projectName": "Lib_Ballon",
+        "projectPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Ballon\\Lib_Ballon.csproj",
+        "packagesPath": "C:\\Users\\loann\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Ballon\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\loann\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0-windows7.0": {
+            "targetAlias": "net9.0-windows",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "net9.0-windows7.0": {
+          "targetAlias": "net9.0-windows",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200-preview.0.26103.119/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Premier\\Lib_Premier.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Premier\\Lib_Premier.csproj",
+        "projectName": "Lib_Premier",
+        "projectPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Premier\\Lib_Premier.csproj",
+        "packagesPath": "C:\\Users\\loann\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Premier\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\loann\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200-preview.0.26103.119/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\WpfLanceBallon\\Wpf_A_Supprimer.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\WpfLanceBallon\\Wpf_A_Supprimer.csproj",
+        "projectName": "Wpf_A_Supprimer",
+        "projectPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\WpfLanceBallon\\Wpf_A_Supprimer.csproj",
+        "packagesPath": "C:\\Users\\loann\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\WpfLanceBallon\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\loann\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0-windows7.0": {
+            "targetAlias": "net9.0-windows",
+            "projectReferences": {
+              "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Ballon\\Lib_Ballon.csproj": {
+                "projectPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Ballon\\Lib_Ballon.csproj"
+              },
+              "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Premier\\Lib_Premier.csproj": {
+                "projectPath": "C:\\Users\\loann\\Documents\\ILSD\\Parcours_2026\\SE\\ProgWindows\\TP2_Nicotte_Loann\\Lib_Premier\\Lib_Premier.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "net9.0-windows7.0": {
+          "targetAlias": "net9.0-windows",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200-preview.0.26103.119/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
